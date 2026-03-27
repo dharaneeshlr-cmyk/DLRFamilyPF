@@ -24,150 +24,113 @@
   --radius: 16px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  min-height: 100vh;
-  padding: 40px 24px;
-}
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 40px 24px; }
 body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
+  content: ''; position: fixed; inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
+  pointer-events: none; z-index: 0; opacity: 0.4;
 }
 .container { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
 
-header {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
-  flex-wrap: wrap; gap: 16px;
-  animation: fadeUp 0.5s ease both;
-}
+header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px; animation: fadeUp .5s ease both; }
 .header-left h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
 .header-left h1 span { color: var(--gold); }
-.header-left p { color: var(--muted); font-size: 0.85rem; margin-top: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+.header-left p { color: var(--muted); font-size: .85rem; margin-top: 6px; letter-spacing: .06em; text-transform: uppercase; }
 .total-badge { text-align: right; }
-.total-badge .label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.total-badge .label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
 .total-badge .amount { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: var(--gold-light); margin-top: 4px; }
 
-.section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 12px; padding-left: 2px; }
+.section-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 12px; padding-left: 2px; }
 
-.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 32px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; animation: fadeUp 0.5s ease both; }
-.card.accent-teal      { border-color: rgba(78,205,196,0.35); }
-.card.accent-blue      { border-color: rgba(91,141,238,0.35); }
-.card.accent-rose      { border-color: rgba(232,112,112,0.35); }
-.card.accent-lavender  { border-color: rgba(167,139,250,0.35); }
-.card.accent-gold      { border-color: rgba(201,168,76,0.35); }
-.card .card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 7px; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 14px; margin-bottom: 32px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; animation: fadeUp .5s ease both; }
+.card.accent-teal     { border-color: rgba(78,205,196,.35); }
+.card.accent-blue     { border-color: rgba(91,141,238,.35); }
+.card.accent-rose     { border-color: rgba(232,112,112,.35); }
+.card.accent-lavender { border-color: rgba(167,139,250,.35); }
+.card.accent-gold     { border-color: rgba(201,168,76,.35); }
+.card .card-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 7px; }
 .card .card-value { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 600; }
-.card .card-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-.card.accent-teal .card-value      { color: var(--teal); }
-.card.accent-blue .card-value      { color: var(--blue); }
-.card.accent-rose .card-value      { color: var(--rose); }
-.card.accent-lavender .card-value  { color: var(--lavender); }
-.card.accent-gold .card-value      { color: var(--gold-light); }
+.card .card-sub { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.card.accent-teal .card-value     { color: var(--teal); }
+.card.accent-blue .card-value     { color: var(--blue); }
+.card.accent-rose .card-value     { color: var(--rose); }
+.card.accent-lavender .card-value { color: var(--lavender); }
+.card.accent-gold .card-value     { color: var(--gold-light); }
 
 .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 32px; }
-@media (max-width: 680px) {
-  .charts-row { grid-template-columns: 1fr; }
-  .total-badge { text-align: left; }
-}
-.chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; animation: fadeUp 0.6s ease both; }
-.chart-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+@media (max-width: 680px) { .charts-row { grid-template-columns: 1fr; } .total-badge { text-align: left; } }
+.chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; animation: fadeUp .6s ease both; }
+.chart-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
 .chart-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; flex-shrink: 0; }
 .chart-wrap { position: relative; height: 230px; }
 .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; color: var(--muted); }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: .76rem; color: var(--muted); }
 .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-.table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; animation: fadeUp 0.7s ease both; }
-.table-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; animation: fadeUp .7s ease both; }
+.table-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 .table-header-left { font-family: 'Playfair Display', serif; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
-.btn-add {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 16px; border-radius: 8px;
-  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
-  color: var(--gold-light); font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
-  cursor: pointer; transition: background 0.2s;
-}
-.btn-add:hover { background: rgba(201,168,76,0.22); }
+.btn-add { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 8px; background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.3); color: var(--gold-light); font-size: .8rem; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background .2s; }
+.btn-add:hover { background: rgba(201,168,76,.22); }
 
 table { width: 100%; border-collapse: collapse; }
-thead th {
-  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--muted); padding: 11px 18px; text-align: left;
-  background: var(--surface2); border-bottom: 1px solid var(--border);
-}
+thead th { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding: 11px 18px; text-align: left; background: var(--surface2); border-bottom: 1px solid var(--border); }
 thead th:nth-child(3), thead th:nth-child(4) { text-align: right; }
 thead th:last-child { text-align: center; width: 60px; }
-
-tbody tr { border-bottom: 1px solid rgba(42,47,63,0.5); transition: background 0.15s; }
+tbody tr { border-bottom: 1px solid rgba(42,47,63,.5); transition: background .15s; }
 tbody tr:last-child { border-bottom: none; }
-tbody tr:hover { background: rgba(255,255,255,0.025); }
-tbody td { padding: 9px 18px; font-size: 0.88rem; vertical-align: middle; }
+tbody tr:hover { background: rgba(255,255,255,.025); }
+tbody td { padding: 9px 18px; font-size: .88rem; vertical-align: middle; }
 tbody td:nth-child(3), tbody td:nth-child(4) { text-align: right; }
 tbody td:last-child { text-align: center; }
 
-.editable {
-  background: transparent; border: 1px solid transparent; border-radius: 6px;
-  color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
-  padding: 5px 8px; width: 100%; outline: none;
-  transition: border-color 0.2s, background 0.2s;
-}
-.editable:focus { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+.editable { background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: .88rem; padding: 5px 8px; width: 100%; outline: none; transition: border-color .2s, background .2s; }
+.editable:focus { border-color: var(--gold); background: rgba(201,168,76,.07); }
+.editable.saving { border-color: var(--teal); }
+.editable.error  { border-color: var(--rose); }
 input.editable[type="number"] { text-align: right; -moz-appearance: textfield; }
 input.editable[type="number"]::-webkit-outer-spin-button,
 input.editable[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 select.editable { cursor: pointer; }
 select.editable option { background: #1e2230; color: var(--text); }
 
-.asset-tag { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 0.73rem; font-weight: 500; white-space: nowrap; pointer-events: none; }
-.tag-epf      { background: rgba(78,205,196,0.12);  color: var(--teal);       border: 1px solid rgba(78,205,196,0.25); }
-.tag-fd       { background: rgba(91,141,238,0.12);  color: var(--blue);       border: 1px solid rgba(91,141,238,0.25); }
-.tag-equity   { background: rgba(167,139,250,0.12); color: var(--lavender);   border: 1px solid rgba(167,139,250,0.25); }
-.tag-usequity { background: rgba(232,112,112,0.12); color: var(--rose);       border: 1px solid rgba(232,112,112,0.25); }
-.tag-crypto   { background: rgba(201,168,76,0.12);  color: var(--gold-light); border: 1px solid rgba(201,168,76,0.25); }
-.tag-other    { background: rgba(107,203,139,0.12); color: var(--green);      border: 1px solid rgba(107,203,139,0.25); }
-
 .alloc-cell { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
 .alloc-bar-bg { width: 68px; height: 5px; background: var(--border); border-radius: 4px; flex-shrink: 0; }
-.alloc-bar-fill { height: 100%; border-radius: 4px; transition: width 0.35s ease, background 0.35s ease; }
-.alloc-pct { font-size: 0.82rem; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
+.alloc-bar-fill { height: 100%; border-radius: 4px; transition: width .35s ease, background .35s ease; }
+.alloc-pct { font-size: .82rem; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
 
-.btn-del {
-  background: none; border: 1px solid transparent; border-radius: 6px;
-  color: var(--muted); cursor: pointer; font-size: 0.9rem; padding: 4px 8px;
-  line-height: 1; transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-.btn-del:hover { color: var(--rose); border-color: rgba(232,112,112,0.3); background: rgba(232,112,112,0.08); }
+.btn-del { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--muted); cursor: pointer; font-size: .9rem; padding: 4px 8px; line-height: 1; transition: color .2s, border-color .2s, background .2s; }
+.btn-del:hover { color: var(--rose); border-color: rgba(232,112,112,.3); background: rgba(232,112,112,.08); }
+.btn-del:disabled { opacity: .3; cursor: not-allowed; }
 
 tfoot td { padding: 13px 18px; background: var(--surface2); font-weight: 500; border-top: 1px solid var(--border); }
 tfoot td:nth-child(3) { text-align: right; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold-light); }
 tfoot td:nth-child(4) { text-align: right; color: var(--gold-light); font-weight: 600; }
 
-.toast {
-  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(60px);
-  background: var(--surface2); border: 1px solid var(--border);
-  color: var(--green); font-size: 0.82rem; padding: 9px 20px;
-  border-radius: 30px; opacity: 0; transition: all 0.28s ease; z-index: 999; pointer-events: none;
-}
+/* Loading skeleton */
+.skeleton { background: linear-gradient(90deg,var(--surface2) 25%,var(--border) 50%,var(--surface2) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 6px; height: 16px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Toast */
+.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(60px); background: var(--surface2); border: 1px solid var(--border); font-size: .82rem; padding: 9px 20px; border-radius: 30px; opacity: 0; transition: all .28s ease; z-index: 999; pointer-events: none; white-space: nowrap; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.ok  { color: var(--green); border-color: rgba(107,203,139,.3); }
+.toast.err { color: var(--rose);  border-color: rgba(232,112,112,.3); }
 
 @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
 .summary-grid .card:nth-child(1) { animation-delay:.05s; }
-.summary-grid .card:nth-child(2) { animation-delay:.1s; }
+.summary-grid .card:nth-child(2) { animation-delay:.10s; }
 .summary-grid .card:nth-child(3) { animation-delay:.15s; }
-.summary-grid .card:nth-child(4) { animation-delay:.2s; }
+.summary-grid .card:nth-child(4) { animation-delay:.20s; }
 .summary-grid .card:nth-child(5) { animation-delay:.25s; }
 .chart-card:nth-child(1) { animation-delay:.3s; }
 .chart-card:nth-child(2) { animation-delay:.38s; }
 .table-card { animation-delay:.45s; }
+
+.db-badge { display:inline-flex; align-items:center; gap:5px; font-size:.72rem; color:var(--green); background:rgba(107,203,139,.1); border:1px solid rgba(107,203,139,.25); padding:3px 10px; border-radius:20px; margin-left:12px; }
+.db-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--green); display:inline-block; animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
 </style>
 </head>
 <body>
@@ -175,12 +138,12 @@ tfoot td:nth-child(4) { text-align: right; color: var(--gold-light); font-weight
 
   <header>
     <div class="header-left">
-      <h1>Family <span>Portfolio</span></h1>
-      <p>Wealth Overview · March 2026</p>
+      <h1>Family <span>Portfolio</span> <span class="db-badge">PostgreSQL</span></h1>
+      <p>Wealth Overview · Live Data</p>
     </div>
     <div class="total-badge">
       <div class="label">Total Corpus</div>
-      <div class="amount" id="totalAmount">—</div>
+      <div class="amount" id="totalAmount">Loading…</div>
     </div>
   </header>
 
@@ -189,27 +152,27 @@ tfoot td:nth-child(4) { text-align: right; color: var(--gold-light); font-weight
     <div class="card accent-teal">
       <div class="card-label">Debt / Fixed</div>
       <div class="card-value" id="s-debt">—</div>
-      <div class="card-sub" id="s-debt-sub">EPF + FD + PPF + NPS</div>
+      <div class="card-sub"  id="s-debt-sub">EPF + FD + PPF</div>
     </div>
     <div class="card accent-lavender">
       <div class="card-label">India Equity</div>
       <div class="card-value" id="s-equity">—</div>
-      <div class="card-sub" id="s-equity-sub">Across accounts</div>
+      <div class="card-sub"  id="s-equity-sub">Across accounts</div>
     </div>
     <div class="card accent-rose">
       <div class="card-label">US Equity</div>
       <div class="card-value" id="s-us">—</div>
-      <div class="card-sub" id="s-us-sub">International</div>
+      <div class="card-sub"  id="s-us-sub">International</div>
     </div>
     <div class="card accent-gold">
       <div class="card-label">Crypto</div>
       <div class="card-value" id="s-crypto">—</div>
-      <div class="card-sub" id="s-crypto-sub">Alternate</div>
+      <div class="card-sub"  id="s-crypto-sub">Alternate</div>
     </div>
     <div class="card accent-blue">
       <div class="card-label">Accounts</div>
       <div class="card-value" id="s-accounts">—</div>
-      <div class="card-sub" id="s-accounts-sub">—</div>
+      <div class="card-sub"  id="s-accounts-sub">Unique holders</div>
     </div>
   </div>
 
@@ -244,7 +207,9 @@ tfoot td:nth-child(4) { text-align: right; color: var(--gold-light); font-weight
           <th></th>
         </tr>
       </thead>
-      <tbody id="tableBody"></tbody>
+      <tbody id="tableBody">
+        <tr><td colspan="5"><div class="skeleton" style="margin:18px"></div></td></tr>
+      </tbody>
       <tfoot>
         <tr>
           <td colspan="2"><strong>Total</strong></td>
@@ -257,36 +222,28 @@ tfoot td:nth-child(4) { text-align: right; color: var(--gold-light); font-weight
   </div>
 </div>
 
-<div class="toast" id="toast">✓ Updated</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// ── State ─────────────────────────────────────────────────────────────
-let rows = [
-  { id:1, account:'Dharaneesh',  asset:'EPF',       amount:1861583 },
-  { id:2, account:'Amma & Appa', asset:'FD',         amount:1590000 },
-  { id:3, account:'Dharaneesh',  asset:'Equity',     amount:93500   },
-  { id:4, account:'Dharaneesh',  asset:'US Equity',  amount:120000  },
-  { id:5, account:'Dharaneesh',  asset:'Crypto',     amount:170000  },
-  { id:6, account:'Dharaneesh',  asset:'Equity',     amount:1380000 },
-  { id:7, account:'Nirmala',     asset:'Equity',     amount:374000  },
-  { id:8, account:'Radhika',     asset:'Equity',     amount:74000   },
-];
-let nextId = 9;
-
+// ── Config ────────────────────────────────────────────────────────────
 const ASSET_TYPES = ['EPF','FD','Equity','US Equity','Crypto','Gold','PPF','NPS','Other'];
-
 const COLORS = {
-  'EPF':'#4ecdc4', 'FD':'#5b8dee', 'Equity':'#a78bfa',
-  'US Equity':'#e87070', 'Crypto':'#c9a84c', 'Gold':'#f4b942',
-  'PPF':'#6bcb8b', 'NPS':'#f08080', 'Other':'#9e9e9e',
+  'EPF':'#4ecdc4','FD':'#5b8dee','Equity':'#a78bfa',
+  'US Equity':'#e87070','Crypto':'#c9a84c','Gold':'#f4b942',
+  'PPF':'#6bcb8b','NPS':'#f08080','Other':'#9e9e9e',
 };
 const TAG_CLASS = {
   'EPF':'tag-epf','FD':'tag-fd','Equity':'tag-equity',
   'US Equity':'tag-usequity','Crypto':'tag-crypto',
 };
 
-function clr(a) { return COLORS[a] || '#9e9e9e'; }
-function tag(a)  { return TAG_CLASS[a] || 'tag-other'; }
+let rows = [];
+let barChart, donutChart;
+let saveTimers = {};
+
+// ── Helpers ───────────────────────────────────────────────────────────
+const clr = a => COLORS[a] || '#9e9e9e';
+const tag  = a => TAG_CLASS[a] || 'tag-other';
 
 function fmtShort(n) {
   if (n >= 10000000) return '₹' + (n/10000000).toFixed(2) + ' Cr';
@@ -294,10 +251,62 @@ function fmtShort(n) {
   return '₹' + n.toLocaleString('en-IN');
 }
 function fmtFull(n) { return '₹' + n.toLocaleString('en-IN'); }
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+// ── API calls ─────────────────────────────────────────────────────────
+async function apiFetch(url, method='GET', body=null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadHoldings() {
+  rows = await apiFetch('/api/holdings');
+  renderTable();
+  recalc();
+}
+
+async function apiCreate(row) {
+  const created = await apiFetch('/api/holdings', 'POST', {
+    account: row.account, asset: row.asset, amount: row.amount
+  });
+  // replace temp id with real db id
+  const idx = rows.findIndex(r => r.id === row.id);
+  if (idx !== -1) rows[idx] = created;
+  // update row element id
+  const oldEl = document.getElementById('row-tmp-' + row.id);
+  if (oldEl) oldEl.id = 'row-' + created.id;
+  recalc();
+  return created;
+}
+
+async function apiUpdate(id, patch) {
+  return apiFetch(`/api/holdings/${id}`, 'PUT', patch);
+}
+
+async function apiDelete(id) {
+  return apiFetch(`/api/holdings/${id}`, 'DELETE');
+}
+
+// ── Debounced save ────────────────────────────────────────────────────
+function scheduleSave(id, patch, inputEl) {
+  clearTimeout(saveTimers[id]);
+  if (inputEl) inputEl.classList.add('saving');
+  saveTimers[id] = setTimeout(async () => {
+    try {
+      await apiUpdate(id, patch);
+      if (inputEl) { inputEl.classList.remove('saving'); inputEl.classList.remove('error'); }
+      showToast('✓ Saved to DB', 'ok');
+    } catch (e) {
+      if (inputEl) { inputEl.classList.remove('saving'); inputEl.classList.add('error'); }
+      showToast('✕ Save failed', 'err');
+    }
+  }, 600);
+}
 
 // ── Charts ────────────────────────────────────────────────────────────
-let barChart, donutChart;
-
 function initCharts() {
   barChart = new Chart(document.getElementById('barChart'), {
     type: 'bar',
@@ -341,24 +350,21 @@ function initCharts() {
 
 // ── Recalculate ───────────────────────────────────────────────────────
 function recalc() {
-  const total = rows.reduce((s,r)=>s+(r.amount||0),0);
+  const total = rows.reduce((s,r)=>s+(r.amount||0), 0);
   rows.forEach(r=>{ r.alloc = total>0 ? (r.amount/total*100) : 0; });
 
-  // header
   document.getElementById('totalAmount').textContent = fmtShort(total);
   document.getElementById('footTotal').textContent   = fmtFull(total);
 
-  // summary cards
   const byType = {};
   rows.forEach(r=>{ byType[r.asset]=(byType[r.asset]||0)+r.amount; });
 
-  const debtAmt   = ['EPF','FD','PPF','NPS'].reduce((s,k)=>s+(byType[k]||0),0);
+  const debtAmt   = ['EPF','FD','PPF','NPS'].reduce((s,k)=>s+(byType[k]||0), 0);
   const eqAmt     = byType['Equity']||0;
   const usAmt     = byType['US Equity']||0;
   const cryptoAmt = byType['Crypto']||0;
   const uniqAcc   = [...new Set(rows.map(r=>r.account))];
-
-  const pct = v => total ? (v/total*100).toFixed(1)+'%' : '0%';
+  const pct       = v => total ? (v/total*100).toFixed(1)+'%' : '0%';
 
   document.getElementById('s-debt').textContent       = pct(debtAmt);
   document.getElementById('s-debt-sub').textContent   = fmtShort(debtAmt);
@@ -371,27 +377,21 @@ function recalc() {
   document.getElementById('s-accounts').textContent   = uniqAcc.length;
   document.getElementById('s-accounts-sub').textContent = uniqAcc.join(', ');
 
-  // update allocation bars & pct text in existing rows (no full re-render)
   const maxAlloc = Math.max(...rows.map(r=>r.alloc), 1);
   rows.forEach(r=>{
     const barEl = document.getElementById('bar-'+r.id);
     const pctEl = document.getElementById('pct-'+r.id);
-    if (barEl) {
-      barEl.style.width      = (r.alloc/maxAlloc*100).toFixed(1)+'%';
-      barEl.style.background = clr(r.asset);
-    }
-    if (pctEl) pctEl.textContent = r.alloc.toFixed(2)+'%';
+    if (barEl) { barEl.style.width=(r.alloc/maxAlloc*100).toFixed(1)+'%'; barEl.style.background=clr(r.asset); }
+    if (pctEl)   pctEl.textContent = r.alloc.toFixed(2)+'%';
   });
 
-  // bar chart
-  barChart.data.labels                         = rows.map(r=>r.asset);
-  barChart.data.datasets[0].data               = rows.map(r=>+r.alloc.toFixed(2));
-  barChart.data.datasets[0].backgroundColor    = rows.map(r=>clr(r.asset)+'bb');
-  barChart.data.datasets[0].borderColor        = rows.map(r=>clr(r.asset));
+  barChart.data.labels                      = rows.map(r=>r.asset);
+  barChart.data.datasets[0].data            = rows.map(r=>+r.alloc.toFixed(2));
+  barChart.data.datasets[0].backgroundColor = rows.map(r=>clr(r.asset)+'bb');
+  barChart.data.datasets[0].borderColor     = rows.map(r=>clr(r.asset));
   barChart.options.scales.y.max = undefined;
   barChart.update('none');
 
-  // donut
   const classMap = {};
   rows.forEach(r=>{ classMap[r.asset]=(classMap[r.asset]||0)+r.amount; });
   const classes = Object.entries(classMap).map(([k,v])=>({
@@ -403,7 +403,6 @@ function recalc() {
   donutChart.data.datasets[0].borderColor       = classes.map(d=>d.color);
   donutChart.update('none');
 
-  // legend
   document.getElementById('donutLegend').innerHTML = classes.map(d=>
     `<div class="legend-item"><div class="legend-dot" style="background:${d.color}"></div>${d.label} <strong style="color:#e8eaf0">${d.value.toFixed(1)}%</strong></div>`
   ).join('');
@@ -416,24 +415,26 @@ function renderTable() {
   const tbody    = document.getElementById('tableBody');
 
   tbody.innerHTML = rows.map(r=>{
-    const barW  = ((r.alloc||0)/maxAlloc*100).toFixed(1);
-    const color = clr(r.asset);
-    const opts  = ASSET_TYPES.map(t=>`<option value="${t}"${t===r.asset?' selected':''}>${t}</option>`).join('');
+    const isTemp = String(r.id).startsWith('tmp');
+    const rowId  = isTemp ? `row-tmp-${r.id}` : `row-${r.id}`;
+    const barW   = ((r.alloc||0)/maxAlloc*100).toFixed(1);
+    const color  = clr(r.asset);
+    const opts   = ASSET_TYPES.map(t=>`<option value="${t}"${t===r.asset?' selected':''}>${t}</option>`).join('');
     return `
-    <tr id="row-${r.id}">
+    <tr id="${rowId}">
       <td>
         <input class="editable" type="text" value="${escHtml(r.account)}"
-          onchange="updateField(${r.id},'account',this.value)"
+          onchange="onAccountChange(${JSON.stringify(r.id)}, this)"
           placeholder="Account name" style="min-width:110px">
       </td>
       <td>
-        <select class="editable" onchange="updateField(${r.id},'asset',this.value)" style="min-width:110px">
+        <select class="editable" onchange="onAssetChange(${JSON.stringify(r.id)}, this)" style="min-width:110px">
           ${opts}
         </select>
       </td>
       <td>
         <input class="editable" type="number" value="${r.amount}" min="0"
-          oninput="updateField(${r.id},'amount',+this.value)"
+          oninput="onAmountChange(${JSON.stringify(r.id)}, this)"
           style="min-width:120px;text-align:right">
       </td>
       <td>
@@ -445,61 +446,96 @@ function renderTable() {
         </div>
       </td>
       <td>
-        <button class="btn-del" title="Delete row" onclick="deleteRow(${r.id})">✕</button>
+        <button class="btn-del" title="Delete" onclick="deleteRow(${JSON.stringify(r.id)})" ${isTemp?'disabled':''}>✕</button>
       </td>
     </tr>`;
   }).join('');
 }
 
-function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-
-// ── Field update ──────────────────────────────────────────────────────
-function updateField(id, field, value) {
+// ── Event handlers ────────────────────────────────────────────────────
+function onAccountChange(id, el) {
   const row = rows.find(r=>r.id===id);
   if (!row) return;
-  if (field === 'amount') row.amount = isNaN(value)||value<0 ? 0 : value;
-  else row[field] = value;
+  row.account = el.value;
   recalc();
-  showToast('✓ Updated');
+  if (!String(id).startsWith('tmp')) scheduleSave(id, { account: el.value }, el);
+}
+
+function onAssetChange(id, el) {
+  const row = rows.find(r=>r.id===id);
+  if (!row) return;
+  row.asset = el.value;
+  recalc();
+  if (!String(id).startsWith('tmp')) scheduleSave(id, { asset: el.value }, el);
+}
+
+function onAmountChange(id, el) {
+  const row = rows.find(r=>r.id===id);
+  if (!row) return;
+  const val = parseFloat(el.value) || 0;
+  row.amount = val;
+  recalc();
+  if (!String(id).startsWith('tmp')) scheduleSave(id, { amount: val }, el);
 }
 
 // ── Add row ───────────────────────────────────────────────────────────
-function addRow() {
-  rows.push({ id:nextId++, account:'New Account', asset:'Equity', amount:0 });
-  const total = rows.reduce((s,r)=>s+(r.amount||0),0);
-  rows.forEach(r=>{ r.alloc = total>0?(r.amount/total*100):0; });
-  renderTable();
+let tmpCounter = 0;
+async function addRow() {
+  const tmpId = 'tmp' + (++tmpCounter);
+  const newRow = { id: tmpId, account: 'New Account', asset: 'Equity', amount: 0, alloc: 0 };
+  rows.push(newRow);
   recalc();
-  const newInput = document.querySelector(`#row-${nextId-1} input[type="text"]`);
+  renderTable();
+
+  // focus new input
+  const newInput = document.querySelector(`#row-tmp-${tmpId} input[type="text"]`);
   if (newInput) { newInput.focus(); newInput.select(); }
-  showToast('＋ Row added');
+
+  try {
+    const created = await apiCreate(newRow);
+    rows = rows.map(r => r.id === tmpId ? created : r);
+    recalc();
+    renderTable();
+    showToast('＋ Row saved to DB', 'ok');
+  } catch(e) {
+    rows = rows.filter(r => r.id !== tmpId);
+    recalc();
+    renderTable();
+    showToast('✕ Could not save row', 'err');
+  }
 }
 
 // ── Delete row ────────────────────────────────────────────────────────
-function deleteRow(id) {
-  if (rows.length <= 1) return;
-  rows = rows.filter(r=>r.id!==id);
-  renderTable();
+async function deleteRow(id) {
+  if (rows.length <= 1) { showToast('Need at least one row', 'err'); return; }
+  rows = rows.filter(r => r.id !== id);
   recalc();
-  showToast('✕ Row removed');
+  renderTable();
+  try {
+    await apiDelete(id);
+    showToast('✕ Deleted from DB', 'ok');
+  } catch(e) {
+    showToast('✕ Delete failed — reload to sync', 'err');
+  }
 }
 
 // ── Toast ──────────────────────────────────────────────────────────────
 let toastTimer;
-function showToast(msg='✓ Updated') {
+function showToast(msg, type='ok') {
   const t = document.getElementById('toast');
   t.textContent = msg;
-  t.classList.add('show');
+  t.className = `toast show ${type}`;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.classList.remove('show'), 1600);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); }, 2000);
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────
 initCharts();
-const initTotal = rows.reduce((s,r)=>s+r.amount,0);
-rows.forEach(r=>{ r.alloc = r.amount/initTotal*100; });
-renderTable();
-recalc();
+loadHoldings().catch(e => {
+  document.getElementById('tableBody').innerHTML =
+    `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--rose)">Failed to load data — is the server running?</td></tr>`;
+  showToast('✕ Cannot reach server', 'err');
+});
 </script>
 </body>
 </html>
